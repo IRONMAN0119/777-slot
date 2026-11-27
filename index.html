@@ -141,7 +141,7 @@ background:#ff2a14;box-shadow:0 0 6px 2px #ff2a14aa}
 .mini i svg{width:80%;height:80%}
 .paysvg{width:34px;height:34px;vertical-align:middle}
 .sw svg{width:80%;height:80%}
-/* ===== BAR 보너스 보드 ===== */
+/* ===== BAR BONUS 보드 ===== */
 .bonus{position:fixed;inset:0;z-index:15;display:none;place-items:center;padding:12px;background:radial-gradient(circle,#2a0c06ee,#000e)}
 .bonus.show{display:grid}
 .board{width:min(94vw,460px);aspect-ratio:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:5px;
@@ -179,7 +179,7 @@ text-shadow:var(--jpsh,0 4px 0 #3a0000);letter-spacing:.02em;transform:var(--jpt
 .kr{background:radial-gradient(circle at 40% 35%,#ff9a6a,#f0441a 55%,#a82000)}
 .kbl{background:radial-gradient(circle at 40% 35%,#9ad8ff,#1a8ef0 55%,#0a4aa0)}
 .ky{background:radial-gradient(circle at 40% 35%,#fff0a0,#f7c21a 55%,#b07a00)}
-.kbl.on{box-shadow:0 0 14px 4px #3aaeff,inset 0 -4px 6px #0004}.ky.ready{animation:glow 1s infinite alternate}
+.kr.on{box-shadow:0 0 14px 4px #3aaeff,inset 0 -4px 6px #0004}.ky.ready{animation:glow 1s infinite alternate}
 .coin{flex:1;height:8px;margin-left:auto;max-width:110px;border-radius:4px;background:#111;box-shadow:inset 0 2px 2px #000,0 1px 0 #fff6}
 .console{margin-top:16px;background:#150c0a;border:1px solid #3a2420;border-radius:20px;padding:14px}
 .era{text-align:center;font-weight:900;color:#ffd76a;font-size:14px;margin-bottom:8px}
@@ -434,11 +434,55 @@ background:linear-gradient(#fff3b0,#f2b632);color:#5a2a00;box-shadow:0 0 0 2px #
 .bbadge span{display:flex;gap:6px}.bbadge i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 -2px 0 #c98a12}
 .bbadge i.used{background:#8a5a08;box-shadow:none;opacity:.5}
 .bbadge em{font:700 13px "Noto Sans KR";font-style:normal}
+.juice{position:fixed;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 35% 35%,#ff8a9a,#e8202e 60%,#9a0a18);pointer-events:none}
+.kbw{display:flex;flex-direction:column;align-items:center;gap:5px}
+.kbw small{font:900 10px/1 "Noto Sans KR";letter-spacing:.04em;color:var(--sub2,#555);opacity:.9}
+/* ===== 벨 보너스: 은은한 밤 조명 버전 ===== */
+.goldfx{background:radial-gradient(ellipse at 50% 42%,#4a3212 0%,#1e1408 45%,#080503 100%)}
+.goldfx::before{background:radial-gradient(circle,#e8c26a2e 0%,#e8c26a10 25%,#0000 50%);animation:bellbreath 4s ease-in-out infinite alternate;width:160vmax;height:160vmax}
+@keyframes bellbreath{from{opacity:.55;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+.goldfx::after{background-image:radial-gradient(circle,#f2d59055 0 3px,#f2d59000 7px),radial-gradient(circle,#ffffff33 0 2px,#fff0 5px),radial-gradient(circle,#e8c26a40 0 5px,#e8c26a00 11px);
+background-size:140px 160px,90px 110px,230px 210px;animation:bellbokeh 16s linear infinite;opacity:1;filter:blur(1px)}
+@keyframes bellbokeh{to{background-position:30px -640px,-20px -440px,40px -840px}}
+.app.bellscreen .wallet,.app.bellscreen .ib{background:#140e06cc;border-color:#c9a24a55}
+.app.bellscreen .msg{color:#f2d590;text-shadow:0 1px 0 #000}
+.app.bellscreen .cab,.cab.bellmode{animation:bellsoft 3s ease-in-out infinite alternate}
+@keyframes bellsoft{from{box-shadow:0 0 0 2px #c9a24a66,0 0 18px #c9a24a33,0 20px 40px #000c}to{box-shadow:0 0 0 2px #e8c26a99,0 0 34px #e8c26a55,0 20px 40px #000c}}
+.bbadge{background:#140e06e6;color:#f2d590;box-shadow:0 0 0 1px #c9a24a99,0 0 16px #c9a24a33;animation:none}
+.bbadge b{color:#f2d590;font-size:17px}
+.bbadge i{background:#e8c26a;box-shadow:0 0 6px #e8c26a88;width:11px;height:11px}
+.bbadge i.used{background:#5a4420;box-shadow:none;opacity:.6}
+.bbadge em{color:#d8c08a}
+/* ===== 6×6 이후 우주 시대 ===== */
+.cab.cosmic{--body:radial-gradient(circle at 50% 22%,hsl(var(--h) 80% 38%),hsl(calc(var(--h) + 40) 70% 13%) 58%,#020208);--edge:hsl(var(--h) 90% 72%);--rad:52px;
+--glow:0 0 50px hsl(var(--h) 90% 60% / .65),0 0 100px hsl(calc(var(--h) + 60) 90% 60% / .3),0 20px 40px #000c;--bulbs:flex;
+--jpf:"Orbitron";--jpc:#fff;--jps:0 #0000;--jpsh:0 0 12px hsl(var(--h) 100% 72%),0 0 30px hsl(var(--h) 100% 60%);--sub2:#fff;
+--winf:linear-gradient(135deg,hsl(var(--h) 90% 66%),hsl(calc(var(--h) + 80) 90% 56%));--wine:#fff;--winr:26px;--gridbg:#000;
+--reelbg:linear-gradient(#10102a,#f4f0ff 22%,#fff 48%,#eef0ff 78%,#0a0a20);--reelr:3px}
+.cab.cosmic .jp{animation:holo 5s linear infinite}
+.cab.cosmic .bulbs i{background:hsl(var(--h) 100% 75%);box-shadow:0 0 6px hsl(var(--h) 100% 65%)}
+.cab.cosmic[data-era="18"]{--body:conic-gradient(from 0deg at 50% 30%,#3a0a5a,#0a2a5a,#0a4a3a,#4a3a0a,#5a0a2a,#3a0a5a)}
+/* ===== 심플 사각 머신: 버튼·동전 투입구·레버 없음 ===== */
+.cab .panel{display:none}
+#lever{display:none}
+.field .stage{padding-right:0;width:330px}
+.cab.cab[data-era]{--rad:18px}
+.cab{padding-bottom:18px}
+.window{padding:4px;border-radius:12px}
+.window::before,.window::after{display:none!important}
+.window .grid{border-radius:9px;overflow:hidden}
+.sign{overflow:hidden}.jp{display:inline-block;max-width:100%}
+.cab{padding:12px 10px 14px}
+.cab::after{inset:5px}
+.app{padding-left:8px;padding-right:8px}
+.field .stage{width:318px}
+.cell.reel{aspect-ratio:var(--ar,3/4)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gWm" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".6" stop-color="#e8202e"/><stop offset="1" stop-color="#a80a18"/></radialGradient>
 <radialGradient id="gCh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".45" stop-color="#d0101e"/><stop offset="1" stop-color="#560008"/></radialGradient>
 <radialGradient id="gLe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#f7cf1a"/><stop offset="1" stop-color="#b07a00"/></radialGradient>
 <radialGradient id="gOr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd09a"/><stop offset=".5" stop-color="#f57d12"/><stop offset="1" stop-color="#9a3a00"/></radialGradient>
@@ -454,6 +498,7 @@ background:linear-gradient(#fff3b0,#f2b632);color:#5a2a00;box-shadow:0 0 0 2px #
 <symbol id="yL2" viewBox="0 0 100 100"><use href="#y4" x="-2" y="20" width="56" height="56"/><use href="#y4" x="46" y="20" width="56" height="56"/></symbol>
 <symbol id="yL3" viewBox="0 0 100 100"><use href="#y4" x="24" y="0" width="52" height="52"/><use href="#y4" x="0" y="46" width="52" height="52"/><use href="#y4" x="48" y="46" width="52" height="52"/></symbol>
 <symbol id="yX" viewBox="0 0 100 100"></symbol>
+<symbol id="yW" viewBox="0 0 100 100"><defs><clipPath id="wmc"><ellipse cx="50" cy="55" rx="40" ry="35"/></clipPath><radialGradient id="gWw" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#8ad66a"/><stop offset=".55" stop-color="#3a9a2e"/><stop offset="1" stop-color="#145a14"/></radialGradient></defs><ellipse cx="50" cy="55" rx="40" ry="35" fill="url(#gWw)"/><g clip-path="url(#wmc)" fill="none" stroke="#0e4a12" stroke-width="5.5" stroke-linecap="round"><path d="M50 18Q38 55 50 92"/><path d="M33 22Q18 55 32 90"/><path d="M67 22Q82 55 68 90"/><path d="M18 30Q6 55 16 82"/><path d="M82 30Q94 55 84 82"/><path d="M50 18Q42 30 46 40Q38 52 46 64Q38 76 50 92" stroke-width="2.5"/></g><ellipse cx="50" cy="55" rx="40" ry="35" fill="none" stroke="#0e3a0e" stroke-width="2"/><path d="M50 21Q49 14 54 10" stroke="#5a3a10" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M54 12Q62 6 70 12Q62 16 54 12Z" fill="#46962e"/><ellipse cx="34" cy="38" rx="11" ry="6" fill="#fff6" transform="rotate(-30 34 38)"/></symbol>
 <symbol id="y5" viewBox="0 0 100 100"><path d="M20 38L34 20H66L80 38L50 84Z" fill="url(#gDi)" stroke="#0e4a70" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 38H80M34 20L42 38L50 84L58 38L66 20M42 38L50 20L58 38" stroke="#0e4a70" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M36 24L30 36H40Z" fill="#fffc"/></symbol>
 <linearGradient id="gRd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4a"/><stop offset=".5" stop-color="#e01a10"/><stop offset="1" stop-color="#9a0a05"/></linearGradient>
 <symbol id="y6" viewBox="0 0 100 100"><g transform="skewX(-8) translate(8 0)" font-family="'Black Han Sans',Impact,sans-serif" font-size="100" text-anchor="middle"><text x="54" y="92" fill="#2a0000">7</text><text x="50" y="88" fill="url(#gRd)" stroke="#2a0000" stroke-width="6" paint-order="stroke" stroke-linejoin="round">7</text><text x="50" y="88" fill="none" stroke="#fff8" stroke-width="1.5">7</text></g></symbol>
@@ -478,9 +523,9 @@ background:linear-gradient(#fff3b0,#f2b632);color:#5a2a00;box-shadow:0 0 0 2px #
         <div class="bulbs" id="bulbs"></div>
         <div class="window"><div class="grid" id="grid"></div></div>
         <div class="panel">
-          <button class="kb kr" id="kSpin" aria-label="돌리기"></button>
-          <button class="kb kbl" id="kAuto" aria-label="자동"></button>
-          <button class="kb ky" id="kBuy" aria-label="슬롯머신 구매"></button>
+          <span class="kbw"><button class="kb kr" id="kAuto" aria-label="AUTO"></button><small>AUTO</small></span>
+          <span class="kbw"><button class="kb kbl" id="kSpin" aria-label="SPIN"></button><small>SPIN</small></span>
+          <span class="kbw"><button class="kb ky" id="kBuy" aria-label="합체"></button><small>합체</small></span>
           <span class="coin"></span>
         </div>
       </div>
@@ -536,10 +581,10 @@ background:linear-gradient(#fff3b0,#f2b632);color:#5a2a00;box-shadow:0 0 0 2px #
   </div>
 </div>
 
-<div class="bonus" id="bonus" role="dialog" aria-label="BAR 보너스 보드">
+<div class="bonus" id="bonus" role="dialog" aria-label="BAR BONUS 보드">
   <div class="board" id="board">
     <div class="bcenter">
-      <div class="btitle">BAR 보너스</div>
+      <div class="btitle">BAR BONUS</div>
       <div class="bsub" id="bsub">트리플 BAR 한 줄 완성!</div>
       <div class="bres" id="bres"></div>
       <button class="btn" id="bgo">룰렛 돌리기</button>
@@ -593,38 +638,42 @@ background:linear-gradient(#fff3b0,#f2b632);color:#5a2a00;box-shadow:0 0 0 2px #
 <script>
 {
 const SYMS=[
-  {s:'🍒',n:'체리',v:1,w:26,g:'y0'},
+  {s:'🍒',n:'체리',v:1,w:14,g:'y0'},
   {s:'BAR',n:'BAR',v:2,w:16,g:'yB1'},
   {s:'🍊',n:'오렌지',v:3,w:14,g:'y2'},
   {s:'BAR BAR',n:'더블 BAR',v:4,w:10,g:'yB2'},
   {s:'🍇',n:'포도',v:5,w:10,g:'y3'},
   {s:'🔔',n:'종',v:10,w:7,g:'y4'},
   {s:'💎',n:'다이아',v:25,w:5,g:'y5'},
-  {s:'7️⃣',n:'세븐',v:77,w:3,g:'y6'},
+  {s:'7️⃣',n:'세븐',v:77,w:6,g:'y6'},
   {s:'BAR×3',n:'트리플 BAR',v:8,w:8,g:'yB3'},
   {s:'🔔🔔',n:'더블 종',v:15,w:4,g:'yL2'},
   {s:'🔔🔔🔔',n:'트리플 종',v:20,w:3,g:'yL3'},
-  {s:'',n:'빈칸',v:0,w:0,g:'yX'}
+  {s:'',n:'빈칸',v:0,w:0,g:'yX'},
+  {s:'🍉',n:'수박',v:7,w:8,g:'yW'}
 ];
-const TRIPLE=8,SEVEN=7,FRUITS=[0,2,4],BELLS=[5,9,10],BELL3=10,BLANK=11;
+const TRIPLE=8,SEVEN=7,FRUITS=[0,2,4,12],BELLS=[5,9,10],BELL3=10,BLANK=11;
 const LP=[0,0.6,4,8,10,12,14]; // 줄 길이별 배당
 const TOTALW=SYMS.reduce((a,b)=>a+b.w,0);
-const AUTO_AT=4,MAXD=6;
+const AUTO_AT=4,MAXD=10;
 // 칸 모양 순서: 1×1, 1×2, 2×2, 2×3, 3×3 … 6×6
 // 1×1 → 1×2 → 1×3 (세 대까지 한 줄) → 2×3 → 3×3 → 3×4 … 6×6
-const SEQ=[[1,1],[1,2],[1,3],[2,3],[3,3],[3,4],[4,4],[4,5],[5,5],[5,6],[6,6]];
+const SEQ=[[1,1],[1,2],[1,3],[2,3],[3,3],[3,4],[4,4],[4,5],[5,5],[5,6],[6,6],[6,7],[7,7],[7,8],[8,8],[8,9],[9,9],[9,10],[10,10]]; // 6×6 이후 10×10까지
 const MAX=MAXD*MAXD;
 const ORDER=[[0,0]];// 칸이 채워지는 위치 [행,열]
 for(let k=1;k<SEQ.length;k++){const[r,c]=SEQ[k],[pr,pc]=SEQ[k-1];if(r>pr)for(let j=0;j<c;j++)ORDER.push([r-1,j]);else for(let i=0;i<r;i++)ORDER.push([i,c-1])}
 const shapeOf=n=>SEQ.find(([r,c])=>r*c>=n);
 const multOf=n=>{const[r,c]=shapeOf(n);return 2**(r+c-2)};
 const bet=n=>3*n*multOf(n); // 한 판 가격
-const price=n=>Math.round(80*n*Math.pow(1.45,n-1)); // n = 현재 칸 수 → 다음 칸 가격
+// 합체 가격: 같은 모양 안에서 한 칸 늘리기는 싸게, 새 줄이 열리며 머신이 변신할 때는 5배
+const price=n=>Math.round(15*n*multOf(n)*(multOf(n+1)>multOf(n)?5:1));
 const KEY='one-cell-slot-v1';
 const ERAS=[
   ['1950년대 클래식','JACKPOT'],['1960년대 크롬 디럭스','LUCKY 7'],['1970년대 라스베가스','VEGAS'],['1980년대 아케이드','BONUS!'],
   ['1990년대 카지노','SUPER 7'],['2000년대 LCD','MEGA SPIN'],['2010년대 HD','ULTRA'],['2020년대 커브드','HYPER'],
-  ['2030년대 홀로그램','HOLO'],['2050년대 퀀텀','QUANTUM'],['먼 미래 인피니티','INFINITY']];
+  ['2030년대 홀로그램','HOLO'],['2050년대 퀀텀','QUANTUM'],['먼 미래 인피니티','INFINITY'],
+  ['우주 1','GALAXY'],['우주 2','NEBULA'],['우주 3','SUPERNOVA'],['우주 4','COSMOS'],['우주 5','OMEGA'],['우주 6','ETERNITY'],['우주 7','LEGEND'],['우주 8','GOD MODE']];
+const COSMIC_H=[200,260,300,330,20,50,140,0];
 const eraOf=n=>SEQ.indexOf(shapeOf(n));
 const SHOP={
   color:[
@@ -661,12 +710,12 @@ let spinning=false,auto=false,autoT=null;
 const $=id=>document.getElementById(id);
 const icon=k=>`<svg viewBox="0 0 100 100"><use href="#${(SYMS[k]||SYMS[0]).g}"/></svg>`;
 const strip=l=>l.map(k=>`<div class="sy">${icon(k)}</div>`).join('');
-const fmt=n=>{const u=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(const[v,s]of u)if(n>=v){const x=n/v;return(x>=1000?Math.floor(x).toLocaleString('ko-KR'):x>=100?x.toFixed(0):x.toFixed(1).replace(/\.0$/,''))+s}return Math.floor(n).toLocaleString('ko-KR')};
-const jackpotChance=n=>n<3?0:(1+n/36)/6000; // 전체 7 잭팟 (3칸부터 약 2천~4천 판에 한 번)
-const allChance=n=>n<3?0:(1+n/18)/1000; // ALL(전부 같은 그림) 찬스: 약 750~330판에 한 번
+const fmt=n=>{const u=[[1e24,'자'],[1e20,'해'],[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(const[v,s]of u)if(n>=v){const x=n/v;return(x>=1000?Math.floor(x).toLocaleString('ko-KR'):x>=100?x.toFixed(0):x.toFixed(1).replace(/\.0$/,''))+s}return Math.floor(n).toLocaleString('ko-KR')};
+const jackpotChance=n=>n<3?0:(1+Math.min(n,36)/36)/2500; // 3×3 약 2,000판에 한 번 // 전체 7 잭팟 (3칸부터 약 2천~4천 판에 한 번)
+const allChance=n=>n<3?0:(1+Math.min(n,36)/18)/1000; // ALL(전부 같은 그림) 찬스: 약 750~330판에 한 번
 const pickAll=()=>{const w=SYMS.map((x,k)=>k===SEVEN||k===BLANK?0:x.w),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<w.length;i++){r-=w[i];if(r<0)return i}return 0};
 const lineAssist=n=>n<2?0:Math.min(0.4,0.03+0.012*n);
-const AW=SYMS.map((x,k)=>k===SEVEN?0.3:x.w),AWT=AW.reduce((a,b)=>a+b,0);
+const AW=SYMS.map((x,k)=>k===SEVEN?0.6:k===0?5:x.w),AWT=AW.reduce((a,b)=>a+b,0);
 const pickAssist=()=>{if(bellBonus)return [5,9,10][Math.floor(Math.random()*3)];let r=Math.random()*AWT;for(let i=0;i<AW.length;i++){r-=AW[i];if(r<0)return i}return 0};
 const BW=SYMS.map((x,k)=>k===5?30:k===9?18:k===10?10:k===BLANK?42:0),BWT=BW.reduce((a,b)=>a+b,0);
 const pickW=(w,t)=>{let r=Math.random()*t;for(let i=0;i<w.length;i++){r-=w[i];if(r<0)return i}return 0};
@@ -675,12 +724,22 @@ const pick=()=>{if(bellBonus)return pickW(BW,BWT);let r=Math.random()*TOTALW;for
 
 $('bulbs').innerHTML='<i></i>'.repeat(12);
 
+// 간판 글씨가 머신 밖으로 나가지 않게 자동 축소
+function fitSign(){
+  const jp=$('jp');jp.style.fontSize='';jp.style.whiteSpace='nowrap';
+  const box=jp.parentElement.clientWidth-16;if(!box)return;
+  let fs=parseFloat(getComputedStyle(jp).fontSize),guard=0;
+  while(jp.scrollWidth>box&&fs>12&&guard++<40){fs-=2;jp.style.fontSize=fs+'px'}
+}
+try{document.fonts&&document.fonts.ready.then(()=>{fitSign();fit()})}catch(e){}
 function applyLook(){
   const cab=document.querySelector('.cab');
   const col=SHOP.color.find(x=>x.id===st.eq.color)||SHOP.color[0];
   const shp=SHOP.shape.find(x=>x.id===st.eq.shape)||SHOP.shape[0];
   const slt=SHOP.slot.find(x=>x.id===st.eq.slot)||SHOP.slot[0];
   const e=eraOf(st.cells);cab.dataset.era=e;$('jp').textContent=ERAS[e][1];
+  fitSign();
+  cab.classList.toggle('cosmic',e>=11);if(e>=11)cab.style.setProperty('--h',COSMIC_H[e-11]);
   $('era').textContent=`${ERAS[e][0]} 머신`;
   cab.classList.toggle('custom',col.id!=='era');cab.style.setProperty('--cbody',`linear-gradient(${col.c[0]},${col.c[1]})`);
   cab.style.borderRadius=shp.r;cab.classList.toggle('arch',shp.id==='arch');
@@ -717,7 +776,7 @@ function render(){
   applyLook();renderShop();
   const g=$('grid');let h='';
   const[R,C]=shapeOf(st.cells);
-  g.style.setProperty('--cols',C);g.style.setProperty('--rw',Math.min(104,(240-3*(C-1))/C)+'px');g.dataset.c=C;
+  g.style.setProperty('--cols',C);g.style.setProperty('--ar',R<=3?'3/4':R<=5?'1/1':'6/5');g.style.setProperty('--rw',Math.min(C===1?150:130,(282-3*(C-1))/C)+'px');g.dataset.c=C;
   const at={};ORDER.forEach(([r,c],i)=>at[r+','+c]=i);
   for(let p=0;p<R*C;p++){
     const i=at[Math.floor(p/C)+','+(p%C)];
@@ -739,12 +798,12 @@ function prog(){
   const bb=$('buy');
   if(st.cells<MAX){const p=price(st.cells),up=multOf(st.cells+1)>m;bb.disabled=false;bb.classList.toggle('ready',canBuy());
     bb.innerHTML=`${up?'합체 ×2':'합체'}<small>🪙 ${fmt(p)}</small>`}
-  else{bb.disabled=true;bb.classList.remove('ready');bb.innerHTML='MAX<small>6×6</small>'}
+  else{bb.disabled=true;bb.classList.remove('ready');bb.innerHTML=`MAX<small>${MAXD}×${MAXD}</small>`}
   if(st.cells<MAX){const p=price(st.cells),up=multOf(st.cells+1)>m;
     $('progTxt').textContent=`다음 칸까지 ${fmt(Math.max(0,p-st.money))} COIN${up?' · 새 줄이 열리면 배율 ×2!':''}`;$('progBar').style.width=Math.min(100,st.money/p*100)+'%'}
-  else{$('progTxt').textContent='6×6 완성! 이제 끝없이 모아 보세요';$('progBar').style.width='100%'}
+  else{$('progTxt').textContent=`${MAXD}×${MAXD} 완성! 이제 끝없이 모아 보세요`;$('progBar').style.width='100%'}
 }
-// ===== 업다운 카드 게임 (체리 3개 이상 한 줄) =====
+// ===== 업다운 카드 게임 (체리 한 줄) =====
 const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS=['♠','♥','♦','♣'];
 const cardHTML=(c,open,cls='')=>`<div class="pc ${open?'open':''} ${cls}"><div class="b"></div><div class="f ${c&&(c.s===1||c.s===2)?'red':''}">${c?`<span>${RANKS[c.r-1]}</span><span>${SUITS[c.s]}</span>`:''}</div></div>`;
 let cg=null;
@@ -854,7 +913,7 @@ function jackpotFx(amount,o={}){
   setTimeout(()=>clearInterval(timers[1]),6500);
 }
 // ===== ALL: 화면 전체가 같은 그림일 때 그림마다 다른 효과 =====
-const ALLN={fruit:'FRUIT',0:'CHERRY',1:'BAR',2:'ORANGE',3:'DOUBLE BAR',4:'GRAPE',5:'BELL',6:'DIAMOND',7:'SEVEN',8:'TRIPLE BAR',9:'DOUBLE BELL',10:'TRIPLE BELL'};
+const ALLN={fruit:'FRUIT',12:'WATERMELON',0:'CHERRY',1:'BAR',2:'ORANGE',3:'DOUBLE BAR',4:'GRAPE',5:'BELL',6:'DIAMOND',7:'SEVEN',8:'TRIPLE BAR',9:'DOUBLE BELL',10:'TRIPLE BELL'};
 const allName=k=>ALLN[k]||'';
 function allFx(k,prize){
   const fx=$('fx'),W=innerWidth,H=innerHeight;
@@ -862,12 +921,18 @@ function allFx(k,prize){
   const name=allName(k);
   setTimeout(()=>celebrate(`ALL ${name}!`,`+${fmt(prize)} COIN`,true,true),250);
   if(!fx.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const mk=(sz)=>{const d=document.createElement('div');d.className='allp';d.style.width=d.style.height=sz+'px';d.innerHTML=icon(k==='fruit'?FRUITS[Math.floor(Math.random()*3)]:k);fx.appendChild(d);return d};
+  const mk=(sz)=>{const d=document.createElement('div');d.className='allp';d.style.width=d.style.height=sz+'px';d.innerHTML=icon(k==='fruit'?FRUITS[Math.floor(Math.random()*FRUITS.length)]:k);fx.appendChild(d);return d};
   const flash=col=>{const f=document.createElement('div');f.className='flash';f.style.background=`radial-gradient(circle,${col},transparent 70%)`;fx.appendChild(f);f.animate([{opacity:.9},{opacity:0}],{duration:700}).onfinish=()=>f.remove()};
-  const kind=k==='fruit'?'fruit':[0].includes(k)?'rain':[1,3,8].includes(k)?'slide':k===2?'burst':k===4?'rise':[5,9,10].includes(k)?'ring':k===6?'sparkle':'burst';
+  const kind=k==='fruit'?'fruit':k===12?'splash':[0].includes(k)?'rain':[1,3,8].includes(k)?'slide':k===2?'burst':k===4?'rise':[5,9,10].includes(k)?'ring':k===6?'sparkle':'burst';
   if(kind==='rain'){flash('#ff3a6a88');            // 체리: 하늘에서 체리 비
     for(let i=0;i<46;i++){const p=mk(30+Math.random()*30);p.style.left=Math.random()*W+'px';p.style.top='-60px';
       p.animate([{transform:`translateY(0) rotate(${Math.random()*90-45}deg)`},{transform:`translateY(${H+120}px) rotate(${Math.random()*720-360}deg)`}],{duration:1500+Math.random()*1200,delay:Math.random()*1200,easing:'cubic-bezier(.4,0,.9,.6)',fill:'backwards'}).onfinish=()=>p.remove()}}
+  else if(kind==='splash'){flash('#ff2a4a88');     // 수박: 큰 수박 조각이 통통 튀고 빨간 과즙이 사방으로 튐
+    for(let i=0;i<14;i++){const p=mk(70+Math.random()*30);p.style.left=(Math.random()*(W-90))+'px';p.style.top='-110px';
+      p.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${H*.62}px) rotate(${Math.random()*60-30}deg) scaleY(1)`,offset:.5,easing:'ease-out'},{transform:`translateY(${H*.62+16}px) scale(1.15,.8)`,offset:.56,easing:'ease-out'},{transform:`translateY(${H*.32}px) rotate(${Math.random()*180-90}deg)`,offset:.75,easing:'ease-in'},{transform:`translateY(${H+140}px) rotate(${Math.random()*360-180}deg)`}],{duration:2400,delay:i*120,fill:'backwards'}).onfinish=()=>p.remove()}
+    for(let i=0;i<60;i++){const d=document.createElement('i');d.className='juice';d.style.left=W/2+'px';d.style.top=H*.45+'px';const sz=6+Math.random()*12;d.style.width=d.style.height=sz+'px';fx.appendChild(d);
+      const a=Math.random()*Math.PI*2,dist=80+Math.random()*Math.max(W,H)*.5;
+      d.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist+120}px)) scale(1)`,opacity:0}],{duration:900+Math.random()*700,delay:200+Math.random()*500,easing:'cubic-bezier(.1,.8,.3,1)',fill:'backwards'}).onfinish=()=>d.remove()}}
   else if(kind==='fruit'){flash('#ffb03a88');     // 과일: 양쪽 아래에서 과일이 분수처럼 엇갈려 솟구침 + 무지개 링
     for(let i=0;i<56;i++){const p=mk(30+Math.random()*26),left=i%2===0;p.style.left=(left?-20:W-20)+'px';p.style.top=H+20+'px';
       const vx=(left?1:-1)*(W*(.35+Math.random()*.6)),peak=-(H*(.55+Math.random()*.35)),rot=Math.random()*900-450;
@@ -913,7 +978,7 @@ function celebrate(title,sub,huge,noParts){
   if(huge){const fl=document.createElement('div');fl.className='flash';fl.style.setProperty('--x',cx+'px');fl.style.setProperty('--y',cy+'px');fx.appendChild(fl);
     fl.animate([{opacity:1},{opacity:0},{opacity:.8},{opacity:0}],{duration:900}).onfinish=()=>fl.remove();
     document.querySelector('.cab').animate([{transform:'none'},{transform:'translate(-6px,2px)'},{transform:'translate(6px,-2px)'},{transform:'none'}],{duration:300,iterations:3})}
-  const bn=document.createElement('div');bn.className='banner';bn.innerHTML=`${title}<small>${sub}</small>`;fx.appendChild(bn);
+  const bn=document.createElement('div');bn.className='banner';bn.innerHTML=`${title}<small>${sub}</small>`;bn.style.fontSize=Math.min(72,Math.floor(innerWidth*.94/(Math.max(6,title.length)*.62)))+'px';fx.appendChild(bn);
   bn.animate([{transform:'translate(-50%,-50%) scale(0) rotate(-10deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.3) rotate(4deg)',opacity:1,offset:.2},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.75},{transform:'translate(-50%,-80%) scale(1)',opacity:0}],
     {duration:huge?2600:1800,easing:'ease-out'}).onfinish=()=>bn.remove();
 }
@@ -995,14 +1060,22 @@ function spin(){
   // 라인 어시스트: 칸이 많을수록 한 줄이 완성될 확률을 조금씩 올림
   if(Math.random()<lineAssist(n)){
     const ok=gridLines(res).filter(L=>L.length>=2&&L.every(i=>i>=0&&!heldNow.has(i)));
-    if(ok.length){const L=ok[Math.floor(Math.random()*ok.length)],k=pickAssist();L.forEach(i=>res[i]=k)}
+    if(ok.length){const L=ok[Math.floor(Math.random()*ok.length)],k=pickAssist();L.forEach(i=>res[i]=k);
+      // 멀티 라인 찬스: 줄이 여러 개인 머신에서 한 줄 더, 또 한 줄 더 (같은 그림이면 교차해서 더 화려하게)
+      let extra=0;const pool=ok.filter(x=>x!==L);
+      while(pool.length&&extra<3&&Math.random()<(extra===0?.45:.3)){
+        const j=Math.floor(Math.random()*pool.length),L2=pool.splice(j,1)[0];
+        const k2=Math.random()<.5&&L2.every(i=>!L.includes(i)||res[i]===k)?k:pickAssist();
+        if(L2.some(i=>L.includes(i))&&k2!==k)continue; // 교차하는 줄은 같은 그림일 때만
+        L2.forEach(i=>res[i]=k2);extra++}
+    }
   }
   if(!bellBonus&&Math.random()<jackpotChance(n)&&[...heldNow].every(i=>res[i]===SEVEN))res.fill(SEVEN);
-  else if(!bellBonus&&!heldNow.size&&Math.random()<allChance(n)){if(Math.random()<.35)res.forEach((_,i)=>res[i]=FRUITS[Math.floor(Math.random()*3)]);else res.fill(pickAll())}
+  else if(!bellBonus&&!heldNow.size&&Math.random()<allChance(n)){if(Math.random()<.35)res.forEach((_,i)=>res[i]=FRUITS[Math.floor(Math.random()*FRUITS.length)]);else res.fill(pickAll())}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fast=reduce?0.3:auto?0.6:1,blur=n<=12&&!reduce;
   // 하나씩 차례대로 멈춤: 왼쪽 위부터 읽는 순서
-  const[RR,CC]=shapeOf(n),rank=els.map((_,i)=>ORDER[i][0]*CC+ORDER[i][1]),order=[...rank].sort((a,b)=>a-b),gap=Math.max(90,Math.min(260,2600/n));
+  const[RR,CC]=shapeOf(n),rank=els.map((_,i)=>ORDER[i][0]*CC+ORDER[i][1]),order=[...rank].sort((a,b)=>a-b),gap=Math.max(n>36?22:90,Math.min(260,2600/n));
   const anims=els.map((e,i)=>{
     e.classList.remove('hit','combo','holdable');
     if(heldNow.has(i))return Promise.resolve();
@@ -1095,11 +1168,10 @@ function finish(res,els,heldNow=new Set()){
   let gain=0;
   lines.forEach(L=>{const k=res[L[0]];
     gain+=bellBonus?(L.reduce((a,i)=>a+SYMS[res[i]].v,0)/L.length)*LP[Math.min(L.length,6)]*DIRM[L.dir]*bellLineX(L,res)
-                   :k===SEVEN?SEVEN_LINE[Math.min(L.length,6)]:SYMS[k].v*LP[Math.min(L.length,6)]*DIRM[L.dir]});
+                   :k===SEVEN?SEVEN_LINE[Math.min(L.length,6)]:k===0&&L.length>=2?0:SYMS[k].v*LP[Math.min(L.length,6)]*DIRM[L.dir]});
   const cherries=bellBonus?0:res.filter(k=>k===0).length;
   const bellIcons=bellBonus?res.reduce((t,k)=>t+(k===5?1:k===9?2:k===10?3:0),0):0;
   if(bellIcons>=2)gain+=bellIcons*5; // 보너스 중 종 2개 이상이면 종 개수만큼
-  if(cherries>=2)gain+=cherries*2;
   const sevens=bellBonus?0:res.filter(k=>k===SEVEN).length,s7=sevenPay(sevens);
   gain+=s7;
   const party=!bellBonus&&n>=3&&res.every(k=>FRUITS.includes(k)); // ALL 과일
@@ -1117,10 +1189,9 @@ function finish(res,els,heldNow=new Set()){
   const sevenLines=lines.filter(L=>res[L[0]]===SEVEN&&!bellBonus);
   const barLine=bellBonus?null:lines.find(L=>res[L[0]]===TRIPLE);
   const bellLine=bellBonus?null:lines.find(L=>res[L[0]]===BELL3);
-  const cherryLine=bellBonus?null:lines.find(L=>res[L[0]]===0&&L.length>=3);
+  const cherryLine=bellBonus?null:lines.find(L=>res[L[0]]===0&&L.length>=2);
   if(sevens)res.forEach((k,i)=>{if(k===SEVEN)els[i].classList.add('combo')});
   lines.flat().forEach(i=>els[i].classList.add('combo'));
-  if(cherries>=2)res.forEach((k,i)=>{if(k===0)els[i].classList.add('combo')});
   if(bellIcons>=2)res.forEach((k,i)=>{if(BELLS.includes(k))els[i].classList.add('combo')});
   st.money+=gain;st.last=res;st.spins++;
   if(bellBonus)bellBonus.total+=gain;
@@ -1134,15 +1205,15 @@ function finish(res,els,heldNow=new Set()){
   else if(JP)say(`★ 전체 7 잭팟 ★ +${fmt(gain)}`);
   else if(sevenLines.length){const L=Math.max(...sevenLines.map(x=>x.length));celebrate(L>=3?'7'.repeat(Math.min(L,5))+'!!!':'77 연결!',`+${fmt(gain)} COIN`,L>=3);say(`7 한 줄(${L}칸) 🪙${fmt(SEVEN_LINE[L]*mult)} + 7 ${sevens}개 🪙${fmt(s7*mult)}`)}
   else if(party)say(`ALL FRUIT! X3 +${fmt(gain)}${mt}`);
-  else if(lines.length)say(`${cross?'X 크로스! ':''}${lines.length}줄 완성! +${fmt(gain)}${mt}`);
+  else if(cherryLine&&gain===0)say('🍒 CHERRY LINE! 업다운 카드 게임 출동!');
+  else if(lines.length&&gain>0)say(`${cross?'X 크로스! ':''}${lines.length}줄 완성! +${fmt(gain)}${mt}`);
   else if(sevens&&!lines.length)say(`7 ${sevens}개 → 🪙${fmt(gain)}${mt}`);
-  else if(cherries>=2)say(`🍒 체리 ${cherries}개 +${fmt(gain)}${mt}`);
   else say('MISS! 한 줄을 완성해야 점수가 나와요');
   drawLines(lines.filter(L=>L.length>=2));
   if(ALL)allFx(res[0],gain);
   else if(party)allFx('fruit',gain);
   else if(!JP)lineFx(lines.filter(L=>L.length>=2),els,cross);
-  if(lines.length||cherries>=2){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+  if(lines.length){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
   const a=$('auto');a.disabled=st.cells<AUTO_AT;
   prog();renderShop();
   setTimeout(()=>{bulbs(false)},400);
@@ -1181,13 +1252,13 @@ function startBellBonus(){
   bellBonus={left:BELL_SPINS,total:0,wasAuto:auto};document.querySelector('.app').classList.add('bellscreen');updBellBadge();if(auto)clearTimeout(autoT);
   clearHolds();canHold=false;showHint();
   document.querySelector('.cab').classList.add('bellmode');$('spin').disabled=true;$('buy').disabled=true;
-  celebrate('BELL BONUS!','7 FREE SPINS · 종 줄 X2·X3·X5',true);
+  celebrate('BELL BONUS','7 FREE SPINS · 종 줄 X2·X3·X5',false,true);
   setTimeout(()=>{render();spin()},1800);
 }
 function endBellBonus(bb){
   document.querySelector('.app').classList.remove('bellscreen');$('bbadge').hidden=true;
   document.querySelector('.cab').classList.remove('bellmode');
-  celebrate('BONUS END!',`🔔 TOTAL +${fmt(bb.total)} COIN`,bb.total>0);
+  celebrate('BONUS END',`🔔 TOTAL +${fmt(bb.total)} COIN`,false,true);
   say(`BELL BONUS END! TOTAL +${fmt(bb.total)} COIN`);
   render();prog();$('spin').disabled=false;$('buy').disabled=st.cells>=MAX;
   if(nextPending(1800))return;
@@ -1344,8 +1415,8 @@ function restart(){
 $('bgo').onclick=rollBonus;
 $('ovGo').onclick=restart;
 
-function stopAuto(){auto=false;setTimeout(showHint,0);clearTimeout(autoT);const a=$('auto');a.classList.remove('on');if(st.cells>=AUTO_AT)a.textContent='AUTO'}
-$('auto').onclick=()=>{if(st.cells<AUTO_AT)return;if(auto){stopAuto();return}auto=true;$('auto').classList.add('on');$('auto').textContent='AUTO ●';if(!spinning)spin()};
+function stopAuto(){auto=false;$('kAuto').classList.remove('on');setTimeout(showHint,0);clearTimeout(autoT);const a=$('auto');a.classList.remove('on');if(st.cells>=AUTO_AT)a.textContent='AUTO'}
+$('auto').onclick=()=>{if(st.cells<AUTO_AT)return;if(auto){stopAuto();return}auto=true;$('auto').classList.add('on');$('kAuto').classList.add('on');$('auto').textContent='AUTO ●';if(!spinning)spin()};
 function pull(){if(spinning)return;const l=$('lever');l.classList.add('pull');setTimeout(()=>l.classList.remove('pull'),260)}
 $('spin').onclick=()=>{Snd.unlock();if(spinning){stopAll();return}if(auto)stopAuto();pull();spin()};
 $('lever').onclick=()=>{Snd.unlock();if(spinning){stopAll();return}if(auto)stopAuto();pull();spin()};
@@ -1367,7 +1438,17 @@ $('reset').onclick=()=>{
 
 // 머신을 화면에 맞게 확대/축소
 const stage=$('stage'),field=$('field');
+// 화면 높이가 남으면 릴을 세로로 늘려서 머신이 위아래로도 꽉 차게
+function sizeReels(){
+  const g=$('grid'),W=field.clientWidth,H=field.clientHeight;if(!W||!H||!g.firstElementChild)return;
+  const[R]=shapeOf(st.cells),rw=parseFloat(g.style.getPropertyValue('--rw'))||90;
+  const kW=Math.min(1.5,W/stage.offsetWidth),other=stage.offsetHeight-g.offsetHeight;
+  const gridH=(H*0.96)/kW-other,cellH=(gridH-8-3*(R-1))/R;
+  const ar=Math.max(0.4,Math.min(1.4,rw/cellH));
+  const cur=g.style.getPropertyValue('--ar');if(Math.abs((parseFloat(cur.split('/')[0])/parseFloat(cur.split('/')[1]||1))-ar)>0.01)g.style.setProperty('--ar',ar.toFixed(3));
+}
 function fit(){
+  sizeReels();
   const w=stage.offsetWidth,h=stage.offsetHeight,W=field.clientWidth,H=field.clientHeight;
   if(!w||!h)return;
   const k=Math.min(1.5,W/w,H/h)*0.98;
@@ -1379,8 +1460,7 @@ const fitRO=new ResizeObserver(fit);fitRO.observe(field);fitRO.observe(stage);
 function openSheet(id){$(id).classList.add('show')}
 document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))sh.classList.remove('show')}));
 $('openShop').onclick=()=>openSheet('shopSheet');
-const PUBLIC_URL='https://ironman0119.github.io/777-slot/';
-const SHARE_URL=/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:PUBLIC_URL;
+const SHARE_URL='https://ironman0119.github.io/777-slot/'; // 계정 없이 바로 플레이할 수 있는 웹 주소
 $('setShare').onclick=async()=>{
   const txt=`🎰 777 +슬롯채우기 GAME\n슬롯머신을 합체해서 키워 보세요! 나는 지금 🪙${fmt(st.money)}\n${SHARE_URL}`;
   // 휴대폰 공유창(카톡 포함)을 먼저 시도, 안 되면 링크 복사
@@ -1396,11 +1476,11 @@ function showPay(){
   <h3>${I7} 7 개수 (줄 상관없이)</h3><table class="ptab"><tbody>${[1,2,3,4,5,6].map(c=>`<tr><td>7 ${c}개${c===6?' 이상':''}</td><td class="n">🪙${f(sevenPay(c))}${c===6?' ~':''}</td></tr>`).join('')}</tbody></table>
   <h3>${I7} 7 한 줄</h3><table class="ptab"><tbody>${[1,2,3,4,5,6].map(L=>`<tr class="${(st.cells===1?L!==1:![R,C,Math.min(R,C)].filter(x=>x>=2).includes(L))?'off':''}"><td>${L===1?'릴 1개일 때':L+'칸 한 줄'}</td><td class="n">🪙${f(SEVEN_LINE[L])}</td></tr>`).join('')}</tbody></table>
   <p class="pnote">7 한 줄이면 개수 보상도 같이 받아요. 전부 7이면 전체 7 잭팟!</p>
-  <h3><span class="pi">${icon(0)}</span> 체리 (줄 상관없이)</h3><table class="ptab"><tbody>${[2,3,4,5].map(c=>`<tr><td>체리 ${c}개</td><td class="n">🪙${f(c*2)}</td></tr>`).join('')}</tbody></table>
+  <h3><span class="pi">${icon(0)}</span> 체리 한 줄</h3><p class="pnote">체리로 한 줄이 완성되면 상금 대신 업다운 카드 게임 (최대 ×128)</p>
   <h3>그림 한 줄 (가로 기준)</h3><table class="ptab"><thead><tr><th></th>${[2,3,4,5,6].filter(L=>L<=Math.max(maxL,2)).map(L=>`<th class="n">${L}칸</th>`).join('')}</tr></thead><tbody>${
-    SYMS.map((x,k)=>k===SEVEN||k===BLANK?'':`<tr><td><span class="pi">${icon(k)}</span></td>${[2,3,4,5,6].filter(L=>L<=Math.max(maxL,2)).map(L=>`<td class="n">${f(x.v*LP[L])}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    SYMS.map((x,k)=>k===SEVEN||k===BLANK||k===0?'':`<tr><td><span class="pi">${icon(k)}</span></td>${[2,3,4,5,6].filter(L=>L<=Math.max(maxL,2)).map(L=>`<td class="n">${f(x.v*LP[L])}</td>`).join('')}</tr>`).join('')}</tbody></table>
   <p class="pnote">세로 줄 ×2 · 대각선 ×3 · X 크로스 전체 ×2</p>
-  <h3>ALL (화면 전체 같은 그림, 릴 3개부터)</h3><table class="ptab"><tbody>${SYMS.map((x,k)=>k===SEVEN||k===BLANK?'':`<tr><td><span class="pi">${icon(k)}</span> ALL ${allName(k)}</td><td class="n">+🪙${fmt(Math.floor(x.v*20*st.cells*m))}</td></tr>`).join('')}</tbody></table><p class="pnote">ALL BONUS는 줄 상금에 더해서 받아요. 7 ALL은 전체 7 잭팟!<br>ALL FRUIT(체리·오렌지·포도가 섞여서 전부 과일): 그림 점수 합계 + 그 판 상금 전체 ×3</p>`;
+  <h3>ALL (화면 전체 같은 그림, 릴 3개부터)</h3><table class="ptab"><tbody>${SYMS.map((x,k)=>k===SEVEN||k===BLANK?'':`<tr><td><span class="pi">${icon(k)}</span> ALL ${allName(k)}</td><td class="n">+🪙${fmt(Math.floor(x.v*20*st.cells*m))}</td></tr>`).join('')}</tbody></table><p class="pnote">ALL BONUS는 줄 상금에 더해서 받아요. 7 ALL은 전체 7 잭팟!<br>ALL FRUIT(체리·오렌지·포도·수박이 섞여서 전부 과일): 그림 점수 합계 + 그 판 상금 전체 ×3</p>`;
   openSheet('paySheet');
 }
 document.querySelector('.sign').addEventListener('click',()=>{if(!spinning)showPay()});
@@ -1425,7 +1505,6 @@ const SLIDES=[
   [`<div class="col">${mg([[8,8,8]],[0,1,2],44)}</div><span class="arrow">→</span><div class="mb"><i>+200</i><i>+400</i><i class="l">+3K</i><i>+300</i><i class="z">MISS</i><i class="c"></i><i class="c"></i><i>+800</i><i>+500</i><i class="c"></i><i class="c"></i><i class="m">−100</i><i>+1K</i><i>+250</i><i>+600</i><i>+1.5K</i></div>`,'BAR×3 한 줄이면 <em>BONUS BOARD</em>'],
   [`<div class="col"><div style="display:flex;gap:8px;align-items:center">${mg([[7]],[0],38)}<span class="tag">5</span>${mg([[7,7]],[0,1],38)}<span class="tag">20</span></div><div style="display:flex;gap:8px;align-items:center">${mg([[7,7,7]],[0,1,2],38)}<span class="tag">77</span><span class="tag" style="font-size:16px">한 줄 🪙7,777</span></div></div>`,'7은 <em>개수만큼</em> COIN'],
   [`<div class="col">${mg([[0,0,0]],[0,1,2],46)}<span class="arrow">↓</span><div style="display:flex;gap:4px">${[3,9,5,12].map((r,i)=>`<div style="width:44px">${cardHTML(i?null:{r,s:1},!i)}</div>`).join('')}</div><span class="tag">▲ ▼ ×2 ×4 ×8 … ×128</span></div>`,'체리 한 줄이면 <em>업다운 7판</em><br>중간에 그만두면 딴 만큼'],
-  [`<div class="col">${mg([[0,5,0,2]],[0,2],46)}<span class="tag">🍒×2 → +</span></div>`,'체리는 줄 상관없이 <em>2개부터</em>'],
   [`<div class="col">${mg([[10,10,10]],[0,1,2],50)}<span class="arrow">↓</span>${mg([[5,11,9]],[],40)}</div>`,'트리플 종 한 줄이면<br><em>BELL BONUS 7회</em> · 종 줄 ×2·×3·×5'],
   [`<div class="col">${mg([[7,7,7],[7,7,7]],[0,1,2,3,4,5],46)}<span class="tag" style="font:400 34px 'Alfa Slab One';color:#ffe680">JACKPOT</span></div>`,'전부 7이면 <em>전체 7 잭팟!</em>'],
   [`<span class="coins" style="opacity:.4">🪙</span><span class="arrow">→</span><span class="tag" style="font:400 40px 'Alfa Slab One';color:#ff3a2a">GAME<br>OVER</span>`,'COIN이 바닥나면 <em>게임 오버</em>'],
