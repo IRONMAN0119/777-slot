@@ -9,7 +9,7 @@
 
 | 결과물 | 용도 |
 |---|---|
-| `slot777-test-apk` | 휴대폰에 바로 설치해서 테스트 |
+| [slot777.apk](https://github.com/IRONMAN0119/777-slot/releases/download/test/slot777.apk) | 휴대폰에서 눌러 받아 바로 설치 (빌드할 때마다 최신으로 교체) |
 | `slot777-playstore-aab` | Play Console에 업로드 (업로드 키를 등록한 뒤부터 생성) |
 
 앱 버전에서 달라지는 점 (`scripts/app-shim.js`, `scripts/build-www.mjs`)

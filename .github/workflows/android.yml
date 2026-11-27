@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -55,6 +58,17 @@ jobs:
           else
             ./gradlew assembleDebug --no-daemon
           fi
+
+      # 휴대폰에서 링크 하나로 받을 수 있게 "test" 릴리스에 APK를 올림 (매번 덮어씀)
+      # 받는 주소: https://github.com/IRONMAN0119/777-slot/releases/download/test/slot777.apk
+      - name: 테스트 APK를 릴리스에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk slot777.apk
+          gh release view test >/dev/null 2>&1 || gh release create test --prerelease --title "테스트용 앱 (최신)" --notes "휴대폰에서 slot777.apk 를 눌러 받은 뒤 설치하세요. main에 올릴 때마다 자동으로 새 버전으로 바뀝니다."
+          gh release upload test slot777.apk --clobber
+          gh release edit test --notes "휴대폰에서 slot777.apk 를 눌러 받은 뒤 설치하세요. (빌드 #${{ github.run_number }}, ${{ github.sha }})"
 
       - name: 테스트용 APK 올리기 (휴대폰에 바로 설치)
         uses: actions/upload-artifact@v5
