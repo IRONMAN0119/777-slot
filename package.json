@@ -1,0 +1,27 @@
+{
+  "name": "slot777",
+  "version": "1.0.0",
+  "private": true,
+  "description": "777 +슬롯채우기 GAME — 웹(GitHub Pages)과 안드로이드 앱",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "sync": "npm run build && npx cap sync android",
+    "icons": "npx capacitor-assets generate --android --iconBackgroundColor '#7a0a06' --iconBackgroundColorDark '#7a0a06' --splashBackgroundColor '#2a0604' --splashBackgroundColorDark '#2a0604'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "@fontsource/alfa-slab-one": "^5.3.0",
+    "@fontsource/black-han-sans": "^5.3.0",
+    "@fontsource/noto-sans-kr": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.0",
+    "@fontsource/press-start-2p": "^5.3.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.ironman0119.slot777",
+  "appName": "777 슬롯채우기",
+  "webDir": "www",
+  "backgroundColor": "#0c0706",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

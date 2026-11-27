@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">777 슬롯채우기</string>
+    <string name="title_activity_main">777 슬롯채우기</string>
+    <string name="package_name">io.github.ironman0119.slot777</string>
+    <string name="custom_url_scheme">io.github.ironman0119.slot777</string>
+</resources>

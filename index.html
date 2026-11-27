@@ -1379,7 +1379,8 @@ const fitRO=new ResizeObserver(fit);fitRO.observe(field);fitRO.observe(stage);
 function openSheet(id){$(id).classList.add('show')}
 document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))sh.classList.remove('show')}));
 $('openShop').onclick=()=>openSheet('shopSheet');
-const SHARE_URL=/claude|anthropic|^$/.test(location.hostname)||location.protocol==='file:'?'https://claude.ai/artifact/LYj7qNKuTKUUpLg98KvWQL':location.origin+location.pathname;
+const PUBLIC_URL='https://ironman0119.github.io/777-slot/';
+const SHARE_URL=/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:PUBLIC_URL;
 $('setShare').onclick=async()=>{
   const txt=`🎰 777 +슬롯채우기 GAME\n슬롯머신을 합체해서 키워 보세요! 나는 지금 🪙${fmt(st.money)}\n${SHARE_URL}`;
   // 휴대폰 공유창(카톡 포함)을 먼저 시도, 안 되면 링크 복사
