@@ -477,6 +477,10 @@ background-size:140px 160px,90px 110px,230px 210px;animation:bellbokeh 16s linea
 .app{padding-left:8px;padding-right:8px}
 .field .stage{width:318px}
 .cell.reel{aspect-ratio:var(--ar,3/4)}
+.board{width:min(96vw,460px);height:min(calc(100dvh - 24px),820px);aspect-ratio:auto;grid-template-rows:repeat(8,minmax(0,1fr))}
+.bcenter{grid-row:2/8}
+.tile b{font-size:clamp(13px,4.4vw,20px)}
+.controls #spin.fxlock{filter:grayscale(.55) brightness(.75);pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -916,6 +920,7 @@ function jackpotFx(amount,o={}){
 const ALLN={fruit:'FRUIT',12:'WATERMELON',0:'CHERRY',1:'BAR',2:'ORANGE',3:'DOUBLE BAR',4:'GRAPE',5:'BELL',6:'DIAMOND',7:'SEVEN',8:'TRIPLE BAR',9:'DOUBLE BELL',10:'TRIPLE BELL'};
 const allName=k=>ALLN[k]||'';
 function allFx(k,prize){
+  lockFx(3200);
   const fx=$('fx'),W=innerWidth,H=innerHeight;
   Snd.win(5);setTimeout(()=>Snd.coins(26),400);
   const name=allName(k);
@@ -962,6 +967,7 @@ function allFx(k,prize){
       sp.animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(0)'}],{duration:800,delay:Math.random()*2000,fill:'backwards'}).onfinish=()=>sp.remove()}}
 }
 function celebrate(title,sub,huge,noParts){
+  lockFx(huge?2400:1600);
   const fx=$('fx'),rc=$('grid').getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;
   if(!fx.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   try{navigator.vibrate&&navigator.vibrate(huge?[100,50,100,50,300]:[60,40,60])}catch(e){}
@@ -1048,6 +1054,8 @@ function bulbs(on){
 }
 
 function spin(){
+  const wait=fxBusyUntil-performance.now();
+  if(!spinning&&wait>0){if(auto){clearTimeout(autoT);autoT=setTimeout(spin,wait+60)}return}
   if(spinning||$('bonus').classList.contains('show')||$('over').classList.contains('show')||$('jpov').classList.contains('show')||$('cardov').classList.contains('show')||$('home').classList.contains('show'))return;
   if((auto||bellBonus)&&held.size)clearHolds();
   const b0=bellBonus?0:bet(st.cells)+held.size*holdCost();
@@ -1134,6 +1142,13 @@ const Snd=(()=>{
   return{unlock,spinStart,spinStop,click,win,coins,fanfare,lose,init};
 })();
 let curAnims=[],massStop=false;
+// 효과가 나오는 동안에는 SPIN 잠금
+let fxBusyUntil=0,fxLockT=null;
+function lockFx(ms){
+  fxBusyUntil=Math.max(fxBusyUntil,performance.now()+ms);
+  const b=$('spin');b.classList.add('fxlock');clearTimeout(fxLockT);
+  fxLockT=setTimeout(()=>b.classList.remove('fxlock'),fxBusyUntil-performance.now());
+}
 function stopAll(){
   if(!spinning||!curAnims.length||massStop)return;massStop=true;Snd.click(true);
   curAnims.forEach(a=>{try{a.finish()}catch(e){}});
@@ -1244,7 +1259,7 @@ function scoreLines(res){
   return gridLines(res).filter(L=>L.length>=2&&L.every(i=>i>=0)&&(bellBonus?L.every(i=>BELLS.includes(res[i])):res[L[0]]!==BLANK&&L.every(i=>res[i]===res[L[0]])));
 }
 let pendingQ=[];
-const nextPending=(d=600)=>{if(!pendingQ.length)return false;const f=pendingQ.shift();setTimeout(f,d);return true};
+const nextPending=(d=600)=>{if(!pendingQ.length)return false;lockFx(d+400);const f=pendingQ.shift();setTimeout(f,d);return true};
 const BELL_SPINS=7;
 function updBellBadge(){const b=$('bbadge');if(!bellBonus){b.hidden=true;return}b.hidden=false;const done=BELL_SPINS-bellBonus.left;
   b.innerHTML=`<b>BELL BONUS</b><span>${[...Array(BELL_SPINS)].map((_,i)=>`<i class="${i<done?'used':''}"></i>`).join('')}</span><em>${done}/${BELL_SPINS} · +${fmt(bellBonus.total)}</em>`}
@@ -1280,6 +1295,7 @@ function drawLines(lines){
   g.appendChild(sv);
 }
 function lineFx(list,els,cross){
+  if(list.length){const ph=new Set(list.map(x=>x.dir[0])).size;lockFx(ph*480+1300+(cross?2200:0))}
   const fx=$('fx');if(!fx.animate||!list.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const G={h:[],v:[],d:[]};list.forEach(rn=>G[rn.dir[0]].push(rn));
   const seq=[];let ph=0;
@@ -1347,9 +1363,10 @@ function findBarLine(res){
 }
 
 // 부루마불식 보너스 보드
-const TILES=[[20,'plus'],[40,'plus'],[0,'zero'],[30,'plus'],[80,'plus'],[-10,'minus'],[50,'plus'],[150,'big'],
-             [25,'plus'],[60,'plus'],[0,'zero'],[35,'plus'],[300,'big'],[-5,'minus'],[45,'plus'],[100,'big']];
-const RING=[];for(let c=0;c<5;c++)RING.push([0,c]);for(let r=1;r<5;r++)RING.push([r,4]);for(let c=3;c>=0;c--)RING.push([4,c]);for(let r=3;r>=1;r--)RING.push([r,0]);
+// 보드: 가로 5칸 × 세로 8칸 테두리 = 22칸 (MISS 3 · 마이너스 3 · 플러스 16)
+const TILES=[20,40,0,30,80,-10,50,150,25,60,70,0,35,300,-5,45,90,100,55,0,-15,200].map(v=>[v,v===0?'zero':v<0?'minus':v>=100?'big':'plus']);
+const BR=8,BC=5;
+const RING=[];for(let c=0;c<BC;c++)RING.push([0,c]);for(let r=1;r<BR;r++)RING.push([r,BC-1]);for(let c=BC-2;c>=0;c--)RING.push([BR-1,c]);for(let r=BR-2;r>=1;r--)RING.push([r,0]);
 let bonusUnit=0,bonusBusy=false,bonusAuto=false,bonusPos=0,bonusDone=false;
 function openBonus(){
   bonusAuto=auto;if(auto){clearTimeout(autoT)}
@@ -1361,7 +1378,7 @@ function openBonus(){
     t.innerHTML=v===0?'<b>MISS</b>':`<b>${v>0?'+':'−'}${fmt(Math.abs(v)*bonusUnit)}</b>${v>=100?'JACKPOT':v>0?'COIN':'LOSS'}`;
     b.appendChild(t);
   });
-  bonusPos=Math.floor(Math.random()*16);$('t'+bonusPos).classList.add('lit');
+  bonusPos=Math.floor(Math.random()*TILES.length);$('t'+bonusPos).classList.add('lit');
   $('bres').textContent='';$('bgo').textContent='룰렛 돌리기';$('bgo').disabled=false;bonusDone=false;
   $('bonus').classList.add('show');
   if(bonusAuto)setTimeout(rollBonus,900);
@@ -1370,10 +1387,10 @@ function rollBonus(){
   if(bonusBusy)return;
   if(bonusDone){closeBonus();return}
   bonusBusy=true;$('bgo').disabled=true;
-  const target=Math.floor(Math.random()*16),steps=32+((target-bonusPos+16)%16);
+  const NT=TILES.length,target=Math.floor(Math.random()*NT),steps=NT*2+((target-bonusPos+NT)%NT);
   let i=0;
   const hop=()=>{
-    $('t'+bonusPos).classList.remove('lit');bonusPos=(bonusPos+1)%16;$('t'+bonusPos).classList.add('lit');
+    $('t'+bonusPos).classList.remove('lit');bonusPos=(bonusPos+1)%TILES.length;$('t'+bonusPos).classList.add('lit');
     try{navigator.vibrate&&navigator.vibrate(5)}catch(e){}
     i++;
     if(i<steps){const left=steps-i;setTimeout(hop,left>12?45:45+(12-left)*28)}
